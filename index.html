@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>HyPr</title>
+  <meta name="description" content="HyPr – Hyrox- und Lauftrainings mit Stoppuhr und Fortschrittsanalyse.">
+  <meta name="theme-color" content="#0E1116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HyPr">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- HOME -->
+    <section class="view" id="view-home" aria-labelledby="homeTitle">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Trainingspläne</div>
+          <h1 id="homeTitle" class="brand">Hy<span>Pr</span></h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnImportPlan" aria-label="Plan importieren (JSON)"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg></button>
+          <button class="icon-btn accent" id="btnNewPlan" aria-label="Neuer Plan"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </header>
+      <div id="activeBanner" class="active-banner" hidden></div>
+      <div id="planList" class="plan-list"></div>
+      <p class="foot-note">Tippe auf einen Plan, um das Training zu öffnen. Über ⋯ kannst du ihn bearbeiten, exportieren oder löschen.</p>
+      <input type="file" id="filePlan" accept="application/json,.json" hidden>
+    </section>
+
+    <!-- TRAINING -->
+    <section class="view" id="view-train" aria-labelledby="trainTitle" hidden>
+      <div id="trainEmpty" class="empty-state">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+        <h2>Kein Training gewählt</h2>
+        <p>Wähle auf der Startseite einen Plan. Danach landest du automatisch hier.</p>
+        <button class="btn" data-go="home">Zu den Plänen</button>
+      </div>
+      <div id="trainActive" class="train" hidden>
+        <header class="train-head">
+          <div class="eyebrow" id="trainPlanMeta"></div>
+          <h1 id="trainTitle"></h1>
+          <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+        </header>
+        <ol id="stepList" class="step-list"></ol>
+        <div class="timer-panel">
+          <div class="timer-row">
+            <div class="timer-block">
+              <span class="t-label">Gesamt</span>
+              <span class="t-big num" id="tTotal">0:00</span>
+            </div>
+            <div class="timer-block right">
+              <span class="t-label" id="tStepLabel">Station</span>
+              <span class="t-mid num" id="tStep">0:00</span>
+            </div>
+          </div>
+          <button id="btnMain" class="btn-main">Training starten</button>
+          <div class="timer-secondary">
+            <button class="link-btn" id="btnUndo" disabled>Rückgängig</button>
+            <button class="link-btn danger" id="btnAbort">Abbrechen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSE -->
+    <section class="view" id="view-stats" aria-labelledby="statsTitle" hidden>
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Fortschritt</div>
+          <h1 id="statsTitle">Analyse</h1>
+        </div>
+      </header>
+      <div class="chips" id="planFilter" role="tablist" aria-label="Plan auswählen"></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="card" id="cardTotal"><h2>Gesamtzeit</h2><p class="card-sub" id="totalSub"></p><div class="chart" id="chTotal"></div></div>
+      <div class="card" id="cardSplits"><h2>Splits pro Station</h2><p class="card-sub" id="splitSub"></p><div id="splitTable"></div></div>
+      <div class="card"><h2>Laufpace</h2><p class="card-sub">Ø-Pace aller Laufabschnitte pro Training, in min/km. Tiefer ist schneller.</p><div class="chart" id="chPace"></div></div>
+      <div class="card"><h2>Wochenübersicht</h2><p class="card-sub">Trainingsminuten pro Woche, letzte 12 Wochen.</p><div class="chart" id="chWeek"></div><div class="mini-row" id="weekMeta"></div></div>
+      <div class="card"><h2>Puls &amp; Anstrengung</h2><p class="card-sub">Ø-Puls pro Training (bpm). Die Zahl darüber ist dein RPE.</p><div class="chart" id="chHr"></div></div>
+      <div class="card"><h2>Verlauf</h2><div id="history"></div></div>
+      <div class="card">
+        <h2>Daten</h2>
+        <p class="card-sub">Alles bleibt auf diesem iPhone. Mach ab und zu ein Backup, z.B. in iCloud Drive.</p>
+        <div class="btn-row">
+          <button class="btn ghost" id="btnBackup">Backup exportieren</button>
+          <button class="btn ghost" id="btnRestore">Backup importieren</button>
+        </div>
+        <input type="file" id="fileBackup" accept="application/json,.json" hidden>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB BAR -->
+  <nav class="tabbar" aria-label="Navigation">
+    <button class="tab" data-tab="home" aria-current="page">
+      <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/></svg><span>Home</span>
+    </button>
+    <button class="tab" data-tab="train">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M19 5l1.5-1.5"/></svg><span>Training</span>
+      <i class="tab-dot" id="tabDot" hidden></i>
+    </button>
+    <button class="tab" data-tab="stats">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Analyse</span>
+    </button>
+  </nav>
+
+  <!-- SHEET (Dialoge, Editor, Abschluss) -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="js/plans.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

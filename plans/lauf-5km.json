@@ -1,0 +1,47 @@
+{
+  "app": "HyPr",
+  "type": "plan",
+  "plan": {
+    "id": "lauf-5km",
+    "name": "5 km Lauf",
+    "doubles": false,
+    "description": "5 × 1 km – nach jedem Kilometer „Fertig“ tippen.",
+    "steps": [
+      {
+        "kind": "run",
+        "name": "Kilometer 1",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Kilometer 2",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Kilometer 3",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Kilometer 4",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Kilometer 5",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      }
+    ]
+  }
+}

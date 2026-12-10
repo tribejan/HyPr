@@ -1,0 +1,122 @@
+{
+  "app": "HyPr",
+  "type": "plan",
+  "plan": {
+    "id": "half-hyrox-doubles",
+    "name": "Halber Hyrox (Doubles)",
+    "doubles": true,
+    "description": "8 × 500 m Lauf + halbe Stationsmengen, Wettkampfgewichte Men.",
+    "steps": [
+      {
+        "kind": "run",
+        "name": "Lauf 1",
+        "amount": "500 m",
+        "distM": 500,
+        "note": "zusammen"
+      },
+      {
+        "kind": "erg",
+        "name": "SkiErg",
+        "amount": "500 m",
+        "note": "Wechsel alle 100 m"
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 2",
+        "amount": "500 m",
+        "distM": 500,
+        "note": "zusammen"
+      },
+      {
+        "kind": "station",
+        "name": "Sled Push",
+        "amount": "25 m (2 × 12,5)",
+        "weight": "152 kg",
+        "note": "jeder 1 Bahn"
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 3",
+        "amount": "500 m",
+        "distM": 500,
+        "note": "zusammen"
+      },
+      {
+        "kind": "station",
+        "name": "Sled Pull",
+        "amount": "25 m (2 × 12,5)",
+        "weight": "103 kg",
+        "note": "jeder 1 Bahn"
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 4",
+        "amount": "500 m",
+        "distM": 500,
+        "note": "zusammen"
+      },
+      {
+        "kind": "station",
+        "name": "Burpee Broad Jump",
+        "amount": "40 m",
+        "weight": "",
+        "note": "Wechsel alle 10 m"
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 5",
+        "amount": "500 m",
+        "distM": 500,
+        "note": "zusammen"
+      },
+      {
+        "kind": "erg",
+        "name": "Rower",
+        "amount": "500 m",
+        "note": "Wechsel alle 100 m"
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 6",
+        "amount": "500 m",
+        "distM": 500,
+        "note": "zusammen"
+      },
+      {
+        "kind": "station",
+        "name": "Farmer Carry",
+        "amount": "100 m",
+        "weight": "2 × 24 kg",
+        "note": "je 50 m"
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 7",
+        "amount": "500 m",
+        "distM": 500,
+        "note": "zusammen"
+      },
+      {
+        "kind": "station",
+        "name": "Sandbag Lunges",
+        "amount": "50 m",
+        "weight": "20 kg",
+        "note": "Wechsel alle 10 m"
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 8",
+        "amount": "500 m",
+        "distM": 500,
+        "note": "zusammen"
+      },
+      {
+        "kind": "station",
+        "name": "Wall Balls",
+        "amount": "50 Wdh.",
+        "weight": "6 kg · 3 m",
+        "note": "Sets à 10, abwechselnd"
+      }
+    ]
+  }
+}

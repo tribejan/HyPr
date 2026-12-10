@@ -1,0 +1,122 @@
+{
+  "app": "HyPr",
+  "type": "plan",
+  "plan": {
+    "id": "hyrox-open-men",
+    "name": "Hyrox (Open Men)",
+    "doubles": false,
+    "description": "Rennformat: 8 × 1 km + volle Stationen, Open-Men-Gewichte.",
+    "steps": [
+      {
+        "kind": "run",
+        "name": "Lauf 1",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "erg",
+        "name": "SkiErg",
+        "amount": "1000 m",
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 2",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "station",
+        "name": "Sled Push",
+        "amount": "50 m (4 × 12,5)",
+        "weight": "152 kg",
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 3",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "station",
+        "name": "Sled Pull",
+        "amount": "50 m (4 × 12,5)",
+        "weight": "103 kg",
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 4",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "station",
+        "name": "Burpee Broad Jump",
+        "amount": "80 m",
+        "weight": "",
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 5",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "erg",
+        "name": "Rower",
+        "amount": "1000 m",
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 6",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "station",
+        "name": "Farmer Carry",
+        "amount": "200 m",
+        "weight": "2 × 24 kg",
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 7",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "station",
+        "name": "Sandbag Lunges",
+        "amount": "100 m",
+        "weight": "20 kg",
+        "note": ""
+      },
+      {
+        "kind": "run",
+        "name": "Lauf 8",
+        "amount": "1 km",
+        "distM": 1000,
+        "note": ""
+      },
+      {
+        "kind": "station",
+        "name": "Wall Balls",
+        "amount": "100 Wdh.",
+        "weight": "6 kg · 3 m",
+        "note": ""
+      }
+    ]
+  }
+}

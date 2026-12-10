@@ -1,0 +1,140 @@
+{
+  "app": "HyPr",
+  "type": "plan",
+  "plan": {
+    "id": "hyrox-freitag-run-erg",
+    "name": "Hyrox Freitag – Run & Erg",
+    "doubles": true,
+    "description": "4 × (800 m Lauf + 500 m Erg), Stationen I go – you go, Zone-2-Erg.",
+    "steps": [
+      {
+        "kind": "other",
+        "name": "Warm-up",
+        "amount": "15 min",
+        "note": "Row/Ski locker, Mobility, 2 × 200 m + Steigerungen"
+      },
+      {
+        "kind": "run",
+        "name": "R1 Lauf",
+        "amount": "800 m",
+        "distM": 800,
+        "note": "zusammen, RPE 7"
+      },
+      {
+        "kind": "erg",
+        "name": "R1 Erg",
+        "amount": "500 m",
+        "note": "Jan Ski / Partner Row"
+      },
+      {
+        "kind": "rest",
+        "name": "Pause",
+        "amount": "90 s",
+        "note": "gehen"
+      },
+      {
+        "kind": "run",
+        "name": "R2 Lauf",
+        "amount": "800 m",
+        "distM": 800,
+        "note": "zusammen, RPE 7"
+      },
+      {
+        "kind": "erg",
+        "name": "R2 Erg",
+        "amount": "500 m",
+        "note": "Jan Row / Partner Ski"
+      },
+      {
+        "kind": "rest",
+        "name": "Pause",
+        "amount": "90 s",
+        "note": "gehen"
+      },
+      {
+        "kind": "run",
+        "name": "R3 Lauf",
+        "amount": "800 m",
+        "distM": 800,
+        "note": "zusammen, RPE 7"
+      },
+      {
+        "kind": "erg",
+        "name": "R3 Erg",
+        "amount": "500 m",
+        "note": "Jan Ski / Partner Row"
+      },
+      {
+        "kind": "rest",
+        "name": "Pause",
+        "amount": "90 s",
+        "note": "gehen"
+      },
+      {
+        "kind": "run",
+        "name": "R4 Lauf",
+        "amount": "800 m",
+        "distM": 800,
+        "note": "zusammen, RPE 7"
+      },
+      {
+        "kind": "erg",
+        "name": "R4 Erg",
+        "amount": "500 m",
+        "note": "Jan Row / Partner Ski"
+      },
+      {
+        "kind": "rest",
+        "name": "Pause",
+        "amount": "3 min",
+        "note": "trinken"
+      },
+      {
+        "kind": "station",
+        "name": "Block B Runde 1",
+        "amount": "Push 12,5 m + Pull 12,5 m + 15 WB",
+        "weight": "152 / 103 kg · 6 kg",
+        "note": "I go – you go, beide 1 Runde"
+      },
+      {
+        "kind": "station",
+        "name": "Block B Runde 2",
+        "amount": "Push 12,5 m + Pull 12,5 m + 15 WB",
+        "weight": "152 / 103 kg · 6 kg",
+        "note": "I go – you go, beide 1 Runde"
+      },
+      {
+        "kind": "station",
+        "name": "Block B Runde 3",
+        "amount": "Push 12,5 m + Pull 12,5 m + 15 WB",
+        "weight": "152 / 103 kg · 6 kg",
+        "note": "I go – you go, beide 1 Runde"
+      },
+      {
+        "kind": "station",
+        "name": "Block B Runde 4",
+        "amount": "Push 12,5 m + Pull 12,5 m + 15 WB",
+        "weight": "152 / 103 kg · 6 kg",
+        "note": "I go – you go, beide 1 Runde"
+      },
+      {
+        "kind": "erg",
+        "name": "Zone-2-Erg",
+        "amount": "15 min",
+        "note": "3 × 5 min Row/Ski, Puls < 140"
+      },
+      {
+        "kind": "other",
+        "name": "Arme",
+        "amount": "2 Supersets × 3",
+        "note": "Curl + Trizeps über Kopf · Hammercurl + Pushdown"
+      },
+      {
+        "kind": "other",
+        "name": "Cool-down",
+        "amount": "5 min",
+        "note": ""
+      }
+    ]
+  }
+}
